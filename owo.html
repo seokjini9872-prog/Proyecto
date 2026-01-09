@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museo Virtual</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #F86363;
+        }
+
+        header {
+            background-color: #FA8F8F;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            animation: aparecer 1s ease;
+        }
+
+        nav {
+            background-color: #FCBBBB;
+            text-align: center;
+            padding: 10px;
+        }
+
+        nav button {
+            background: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        nav button:hover {
+            transform: scale(1.1);
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+            animation: subir 0.8s ease;
+        }
+
+        /* PORTADA */
+        .portada {
+            height: 100vh;
+            background: linear-gradient(
+                rgba(0,0,0,0.5),
+                rgba(0,0,0,0.5)
+            ), url("portada.jpg");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .portada h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+        }
+
+        .portada p {
+            font-size: 1.4em;
+            margin-bottom: 25px;
+        }
+
+        .portada button {
+            background-color: #FA8F8F;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .portada button:hover {
+            transform: scale(1.1);
+            background-color: #F86363;
+        }
+
+        .galeria {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .galeria img {
+            width: 220px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .galeria img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+        }
+
+        footer {
+            background-color: #ddd;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+
+        /* Animaciones */
+        @keyframes aparecer {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes subir {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }.agradecimientos {
+    background-color: #FA8F8F;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    border-radius: 10px;
+    margin: 20px 0;
+    opacity: 0;               /* invisible al inicio */
+    transform: translateY(30px);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.agradecimientos.mostrar {
+    opacity: 1;               /* se hace visible */
+    transform: translateY(0);
+}
+
+.agradecimientos ul {
+    list-style: none;
+    padding: 0;
+}
+/* --- Responsive: Celulares y tabletas --- */
+@media (max-width: 768px) {
+
+    nav button {
+        padding: 8px 10px;
+        margin: 3px;
+        font-size: 0.9em;
+    }
+
+    .portada h1 {
+        font-size: 2em;
+    }
+
+    .portada p {
+        font-size: 1em;
+    }
+
+    .portada button {
+        padding: 12px 20px;
+        font-size: 1em;
+    }
+
+    .galeria {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .galeria img {
+        width: 90%;
+        height: auto;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    header {
+        padding: 15px;
+        font-size: 0.9em;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<section id="portada" class="portada">
+    <div>
+        <h1>Museo Virtual</h1>
+        <p>Un viaje interactivo por el arte en 3D</p>
+        <button onclick="entrarMuseo()">Entrar al museo</button>
+    </div>
+</section>
+
+<header>
+    <h1>Museo Virtual</h1>
+    <p>Salas de Réplicas Históricas</p>
+</header>
+
+<nav>
+    <button onclick="mostrarSeccion('inicio')">Inicio</button>
+    <button onclick="mostrarSeccion('Principales Salas')">Salas</button>
+    <button onclick="mostrarSeccion('Sala de Réplicas Históricas')">Monedas y Esculturas</button>
+    <button onclick="mostrarSeccion('Sala del Automóvil en Exhibición')">Automóvil</button>
+    <button onclick="mostrarSeccion('Sala de la Evolución Humana')">Evolución</button>
+    <button onclick="mostrarSeccion('Galeria de Fotos')">Galería</button>
+    <button onclick="mostrarSeccion('Preguntas')">Preguntas</button>
+    <button onclick="mostrarSeccion('Block de notas')">Notas</button>
+    <button onclick="mostrarSeccion('Agradecimientos y Creditos')">Agradecimientos y Creditos</button>
+</nav>
+
+<main>
+    <section id="inicio">
+        <h2>Bienvenidos</h2>
+        <p>
+            Este museo virtual es un espacio informativo donde podrás
+            aprender sobre historia y arte mediante réplicas 3D del museo.
+        </p>
+        <div class="galeria">
+            <img src="primer.jpg" alt="Museo">
+        </div>
+    </section>
+
+    <section id="Principales Salas">
+        <h2>Principales Salas</h2>
+        <ol>
+            <li>Monedas Antiguas y Esculturas</li>
+            <li>Sala del Automóvil en Exhibición</li>
+            <li>Sala de la Evolución Humana</li>
+        </ol>
+    </section>
+
+    <section id="Sala de Réplicas Históricas">
+        <h2>Monedas Antiguas y Esculturas</h2>
+        <p>Esta sala está dedicada a la exhibición de réplicas históricas, cuyo objetivo es acercar al visitante a distintas épocas y civilizaciones sin poner en riesgo las piezas originales.
+
+Monedas antiguas
+
+Las réplicas de monedas antiguas permiten conocer:
+
+Los sistemas económicos de civilizaciones pasadas.
+
+Los materiales utilizados (oro, plata, cobre).
+
+Los símbolos y figuras que representaban el poder político, religioso o cultural.
+
+La evolución del comercio y el intercambio a lo largo de la historia.
+
+
+Cada moneda es una ventana al pasado, ya que refleja la organización social y los valores de la época en la que fue creada.
+
+Esculturas
+
+Las esculturas en esta sala representan:
+
+Personajes históricos y mitológicos.
+
+Creencias religiosas y culturales.
+
+Técnicas artísticas utilizadas en diferentes periodos.
+
+
+Estas réplicas permiten observar detalles de forma, proporción y expresión, ayudando a comprender el desarrollo del arte y la creatividad humana.
+        </p>
+        </section>
+<section id="Sala del Automóvil en Exhibición">
+        <h2>Sala del Automóvil en Exhibición</h2>
+        <p>
+           En esta sala se presenta un automóvil expuesto como símbolo del avance tecnológico y la innovación industrial.
+
+Importancia del automóvil
+
+El automóvil representa:
+
+La evolución del transporte.
+
+El desarrollo de la ingeniería mecánica.
+
+Cambios en la forma de vida, movilidad y economía de la sociedad.
+
+
+Elementos destacados
+
+Diseño exterior e interior.
+
+Materiales utilizados en su fabricación.
+
+Funcionalidad y tecnología de su época.
+
+
+Esta exhibición invita a reflexionar sobre cómo el automóvil transformó la manera en que las personas se desplazan y se conectan con el mundo.
+</p>
+    </section>
+
+    <section id="Sala del Automóvil en Exhibición">
+        <h2>Sala del Automóvil</h2>
+        <p>En esta sala se presenta un automóvil expuesto como símbolo del avance tecnológico y la innovación industrial.
+
+Importancia del automóvil
+
+El automóvil representa:
+
+La evolución del transporte.
+
+El desarrollo de la ingeniería mecánica.
+
+Cambios en la forma de vida, movilidad y economía de la sociedad.
+
+
+Elementos destacados
+
+Diseño exterior e interior.
+
+Materiales utilizados en su fabricación.
+
+Funcionalidad y tecnología de su época.
+
+
+Esta exhibición invita a reflexionar sobre cómo el automóvil transformó la manera en que las personas se desplazan y se conectan con el mundo.
+</p>
+    </section>
+
+    <section id="Sala de la Evolución Humana">
+        <h2>Evolución Humana</h2>
+        <p>Representación del Chango
+
+Esta sala presenta la figura de un chango (mono) como símbolo del proceso de evolución humana.
+
+Significado de la representación
+
+El chango representa:
+
+Los antepasados primates del ser humano.
+
+El inicio del proceso evolutivo que dio origen al Homo sapiens.
+
+La adaptación al entorno y el desarrollo de habilidades físicas y cognitivas.
+
+
+Evolución y aprendizaje
+
+A través de esta representación se explica:
+
+El cambio en la postura (de cuadrúpeda a bípeda).
+
+El desarrollo del cerebro.
+
+El uso de herramientas.
+
+La capacidad de comunicación y organización social.
+
+
+Esta sala busca generar conciencia sobre el origen de la humanidad y la relación entre los seres humanos y otras especies.</p>
+    </section>
+
+    <section id="Galeria de Fotos">
+        <h2>Galería de Fotos</h2>
+          <p>
+            En esta sala se muestran obras artísticas que reflejan la creatividad de nuestros artistas.
+        </p>
+
+        <div class="galeria">
+            <img src="carro2.jpg" alt="carro2.jpg">
+            <img src="primer.jpg" alt="primer.jpg">
+            <img src="escultura.jpg" alt="escultura.jpg">
+            <img src="mona.jpg" alt="mona.jpg">
+            <img src="pinturas.jpg" alt="pinturas.jpg">
+            <img src="progreso.jpg" alt="progreso.jpg">
+            <img src="progreso2.jpg" alt="progreso2.jpg">
+            <img src="segundo.jpg" alt="segundo.jpg">
+
+        </div>
+    </section>
+
+     <section id="Preguntas">
+        <h2>Preguntas</h2>
+        <p>
+<form action="#" method="post">
+<label for="nombre">Nombre:</label><br>
+<input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" required><br><br>
+<label for="PREGUNTAS">PREGUNTAS:</label><br>
+<textarea id="PREGUNTAS" name="PREGUNTAS" rows="5" cols="40" placeholder="Escribe tus preguntas aquí..." required></textarea>
+<br><br>
+<input type="submit" value="Enviar">
+
+        </p>
+     </section>
+
+    <section id="Block de notas">
+        <h2>Block de notas</h2>
+        <textarea rows="5" placeholder="Escribe tus notas aquí"></textarea>
+        <input type="submit" value="Enviar">
+
+    </section>
+    <section id="Agradecimientos y Creditos">
+        <h2>¡Gracias por visitar nuestro Museo Virtual!</h2>
+          <p>Esperamos que hayas disfrutado del recorrido.</p>
+    <p>Agradecimientos especiales a los creadores del proyecto:</p>
+    <ul>
+        <li>Luna Salazar Brenda</li>
+        <li>López Alonso Bryan Joseph</li>
+        <li>Reyes Torres Anel</li>
+        <li>Aparicio Leyva Flor Coral</li>
+
+    </ul>
+    <p>¡Gracias por tu visita!</p>
+            </section>
+
+</main>
+
+<footer>
+    <p>© 2026 - Museo Virtual 501</p>
+</footer>
+
+<script>
+    function mostrarSeccion(id) {
+        document.querySelectorAll("section").forEach(sec => sec.style.display = "none");
+        const activa = document.getElementById(id);
+        activa.style.display = "block";
+    }
+
+    function entrarMuseo() {
+        document.getElementById("portada").style.display = "none";
+        mostrarSeccion("inicio");
+    }
+    
+</script>
+
+    <script>
+    // Mostrar sección de agradecimientos con efecto fade-in al cargar
+    window.addEventListener('load', function() {
+        const agradecimientos = document.getElementById('agradecimientos');
+        setTimeout(() => {
+            agradecimientos.classList.add('mostrar');
+        }, 500); // espera medio segundo antes de aparecer
+    });
+</script>
+</body>
+</html>
